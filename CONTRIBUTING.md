@@ -44,7 +44,7 @@ request has no CHANGELOG section, and the stable job refuses to publish it.
 ## Running the checks locally
 
 Everything CI runs on a pull request is credential-free and runs offline, except
-the two Bob lanes, which need the Defold build server:
+the two Bob lanes, which need the Defold build server.
 `bash scripts/checks.sh` runs them all:
 
 ```sh
