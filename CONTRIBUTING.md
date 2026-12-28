@@ -12,11 +12,10 @@ That arms the committed `.githooks/pre-push`, which refuses a direct push to the
 default branch.
 
 **It is a soft guard, not enforcement.** It fires only in a clone that has run the
-command above, and `git push --no-verify` bypasses it outright. Nothing protects
-`main` on the server: this organization uses no branch protection, no rulesets and
-no CODEOWNERS enforcement on any SDK, including the public ones, by deliberate
-decision (yes2games/yes2dashboard#141 sections 3 and 14). Do not read a green
-checklist and believe `main` is protected.
+command above, and `git push --no-verify` bypasses it outright. On the server, a ruleset on
+`main` asks for a pull request, with a bypass for admins, and requires no check
+and no review. Read a green checklist as "a mistake is caught", never as "safe to
+merge".
 
 ## The version is not yours to edit
 
@@ -45,7 +44,8 @@ request has no CHANGELOG section, and the stable job refuses to publish it.
 ## Running the checks locally
 
 Everything CI runs on a pull request is credential-free and runs offline, except
-the two Bob lanes, which need the Defold build server:
+the two Bob lanes, which need the Defold build server.
+`bash scripts/checks.sh` runs them all:
 
 ```sh
 node ci/verify-workflow-governance.mjs
